@@ -370,22 +370,147 @@ table.stats td.num { text-align: right; font-variant-numeric: tabular-nums; }
   justify-content: space-between; gap: 0.5rem;
 }
 .opt-inline { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.88rem; }
+.ic-num input.opt-num-wide { width: 6.5rem; }
 
 .rates-pending { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); margin: 0.5rem 0; }
 .rates-results { margin: 0.5rem 0 0.25rem; }
-.archetype-rates { margin: 0.75rem 0; }
-.archetype-rates h4 { margin: 0.25rem 0; display: flex; align-items: center; gap: 0.5rem; }
-.rates-subhead {
-  margin: 0.7rem 0 0.25rem; font-size: 0.8rem; color: var(--muted);
-  text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700;
+.archetype-rates {
+  margin: 0.85rem 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
 }
-.rates-table { border-collapse: collapse; min-width: 0; font-size: 0.9rem; }
+.archetype-rates:first-child { border-top: 0; padding-top: 0; }
+.archetype-rates h4 { margin: 0 0 0.5rem; display: flex; align-items: baseline; gap: 0.5rem; }
+
+.archetype-rates-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .archetype-rates-grid {
+    grid-template-columns: minmax(22rem, 34rem) minmax(0, 1fr);
+  }
+  .rates-chart-col {
+    position: sticky;
+    top: 1rem;
+  }
+}
+.rates-tables-col, .rates-chart-col { min-width: 0; }
+
+.rates-table {
+  width: 100%;
+  max-width: 34rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.rates-col-label { width: auto; }
+.rates-col-odds { width: 8.5rem; }
 .rates-table th, .rates-table td {
-  text-align: left; padding: 0.22rem 0.9rem 0.22rem 0; border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 0.24rem 0.5rem 0.24rem 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
 }
-.rates-table th { color: var(--muted); font-weight: 600; }
-.rates-table td.mono, .rates-table th:nth-child(n+2) { text-align: right; }
+.rates-table thead th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.82rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+.rates-table td.mono, .rates-table th:nth-child(2) {
+  text-align: right;
+  padding-right: 0;
+  white-space: nowrap;
+}
 .rates-table td.mono { font-variant-numeric: tabular-nums; }
+.rates-table tr.rates-group-row th {
+  padding: 0.7rem 0 0.25rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  border-bottom: 1px solid var(--line-strong);
+  background: transparent;
+}
+
+/* Level distribution chart */
+.rates-chart {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  padding: 0.65rem 0.75rem;
+}
+.rates-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.45rem;
+}
+.rates-chart-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.rates-chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.chart-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--panel);
+}
+.chart-toggle button {
+  padding: 0.18rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+}
+.chart-toggle button:last-child { border-right: 0; }
+.chart-toggle button:hover { background: var(--panel-2); color: var(--text); filter: none; }
+.chart-toggle button.active { background: var(--accent-soft); color: var(--text); }
+
+.rates-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.chart-gridline { stroke: var(--line); stroke-width: 1; }
+.chart-axis { stroke: var(--line-strong); stroke-width: 1; }
+.chart-tick { fill: var(--muted); font-size: 11px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.chart-area { fill: var(--accent); fill-opacity: 0.14; }
+.chart-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart-dot { fill: var(--accent); }
+.chart-crosshair { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-dot-active { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
+.chart-hit { fill: transparent; cursor: crosshair; }
+
+.rates-chart-readout {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  min-height: 1.25rem;
+}
+.level-table-details {
+  margin: 0.5rem 0 0;
+  padding: 0.35rem 0.6rem;
+  background: var(--panel);
+}
+.level-table-details summary { font-size: 0.84rem; color: var(--muted); }
+.level-table-details .rates-table { margin-top: 0.35rem; max-width: none; }
 
 /* ---- Item check: target pickers, panel, structured results ---- */
 .ic-layout {
@@ -443,6 +568,7 @@ table.stats td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .ic-quality { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
 
 .ic-custom { display: flex; flex-direction: column; gap: 0.65rem; }
+.ic-custom-warning { margin: 0; font-weight: 500; }
 .ic-custom select, .ic-controls select { max-width: 100%; min-width: 0; }
 .ic-armor { display: flex; gap: 0.4rem; align-items: center; }
 .ic-disabled { opacity: 0.5; }
@@ -453,6 +579,13 @@ table.stats td.num { text-align: right; font-variant-numeric: tabular-nums; }
   border: 1px solid var(--line-strong); border-radius: 5px;
   background: var(--panel); color: var(--text);
 }
+.ic-context {
+  margin: 0 0 0.65rem; padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel-2); font-size: 0.84rem; overflow-wrap: anywhere;
+}
+.ic-context-known { border-left: 3px solid var(--accent); }
+.ic-context-label { color: var(--muted); font-weight: 600; }
 .ic-panel {
   margin-top: 1rem; padding: 0.85rem 1rem;
   border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
