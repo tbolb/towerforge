@@ -4,10 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>towerforge</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem("towerforge.settings");
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && (parsed.theme === "dark" || parsed.theme === "light")) {
+            document.documentElement.dataset.theme = parsed.theme;
+          }
+        } catch (_) {}
+      })();
+    </script>
     
 <script type="module">
-import init, * as bindings from '/towerforge/towerforge-app-d822b3bba58648e0.js';
-const wasm = await init({ module_or_path: '/towerforge/towerforge-app-d822b3bba58648e0_bg.wasm' });
+import init, * as bindings from '/towerforge/towerforge-app-51ab5e5f193f48e7.js';
+const wasm = await init({ module_or_path: '/towerforge/towerforge-app-51ab5e5f193f48e7_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -17,7 +29,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
     
-    <link rel="stylesheet" href="/towerforge/app-764362e549660e1f.css" integrity="sha384-Fw5IFD2/AUb8WZ9OiDNKw0WAC/fkLmG4PA6MutCsMQRD2j8WTsbUFLwAwUMy04Uk"/>
-  <link rel="modulepreload" href="/towerforge/towerforge-app-d822b3bba58648e0.js" crossorigin="anonymous" integrity="sha384-CWXPPYEwnCPYVqvcfBbiZa1VCyfQtBQf6AKEzzuc/3gii+Ov2u6ZeZNB0fYKcEqo"><link rel="preload" href="/towerforge/towerforge-app-d822b3bba58648e0_bg.wasm" crossorigin="anonymous" integrity="sha384-c63yqvzQrxq21cWefOXaFa6v0QllaBfaPER9vhX9I2lpHPRf3nq8Hkj5rb8tyiIS" as="fetch" type="application/wasm"><meta name="towerforge-app-version" content="f4fe6829293c364d"/><meta name="towerforge-worker-version" content="0333946b02234979"/><meta name="towerforge-data-version" content="77d34d5f5bbd80d1"/><meta name="towerforge-build" content="d5f1f949c9caec37"/></head>
+    <link rel="stylesheet" href="/towerforge/app-cc5fae52db418945.css" integrity="sha384-FuOIN6bl9eI9vSPYRGbvksH2bAwoi2BuKbDlP4rBOWWIIUN0uiegbLv22T5B7EsG"/>
+  <link rel="modulepreload" href="/towerforge/towerforge-app-51ab5e5f193f48e7.js" crossorigin="anonymous" integrity="sha384-vq9myFZLsBe5A3GnX+fh52n9l1wLuNGTRlxgiBRrkinqa4ixJsoKhsmGuhze4IdS"><link rel="preload" href="/towerforge/towerforge-app-51ab5e5f193f48e7_bg.wasm" crossorigin="anonymous" integrity="sha384-CW6y/AZr6jPOiwrBsST+jSM8oJrnhvLN2NG6AgpSUqYhr6EVamsMte04FI5xE8l5" as="fetch" type="application/wasm"><meta name="towerforge-app-version" content="6878f704332ace7b"/><meta name="towerforge-worker-version" content="0196d9d65ac4449f"/><meta name="towerforge-data-version" content="b1af4bb6d9cefe5b"/><meta name="towerforge-build" content="b0c9008346202fc3"/></head>
   <body></body>
 </html>
