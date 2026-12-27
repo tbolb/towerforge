@@ -1118,6 +1118,17 @@ table.stats td.num.negative { color: var(--danger); }
 .surv-field-runtime input {
   width: 6.5rem;
 }
+.surv-check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.surv-check input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
 .surv-actions {
   display: flex;
   align-items: center;
