@@ -1263,3 +1263,385 @@ table.stats td.num.negative { color: var(--danger); }
 .surv-table tbody tr:hover td {
   background: var(--panel-2);
 }
+
+/* ---- Towers page: hero/stat controls + the exact-vs-real combat-stat table ---- */
+.tower-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+.tower-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  font-size: 0.85rem;
+}
+.tower-control > .mono {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.tower-control select {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+}
+.tower-control input[type="range"] {
+  width: 7.5rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.tower-control .tower-upgrade-max,
+.difficulty-selector .difficulty-option {
+  border-radius: 6px;
+  background: var(--panel-2);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.tower-control .tower-upgrade-max:hover,
+.difficulty-selector .difficulty-option:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.tower-control .tower-upgrade-max.active,
+.difficulty-selector .difficulty-option.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.tower-control .tower-upgrade-max {
+  padding: 0.28rem 0.6rem;
+  font-size: 0.78rem;
+  border: 1px solid var(--line-strong);
+}
+
+/* Tower Scaling: difficulty selector (a row of boxes, the selected one highlighted) and the
+   "hero in play" checkbox. */
+.difficulty-selector {
+  gap: 0.5rem;
+}
+.difficulty-selector .difficulty-label {
+  color: var(--muted);
+}
+.difficulty-selector .difficulty-options {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+.difficulty-selector .difficulty-option {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  border: 2px solid var(--line-strong);
+}
+.difficulty-selector .difficulty-option.selected {
+  font-weight: 700;
+}
+.tower-control-checkbox {
+  gap: 0.4rem;
+  cursor: pointer;
+}
+.tower-control-checkbox input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Tower Scaling page: one card per tower, one chart per signature output. */
+.tower-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.tower-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 1rem 1.1rem;
+}
+.atlas-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  border-radius: 4px;
+}
+
+.hero-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+.hero-pill,
+.tower-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.82rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.hero-pill:hover,
+.tower-jump-pill:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.hero-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tower-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.tower-jump-pill {
+  padding: 0.22rem 0.55rem;
+  font-size: 0.78rem;
+  background: var(--panel-2);
+}
+
+.tower-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.tower-card-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.tower-class {
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: var(--badge);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+}
+
+/* "Not modeled yet" note for towers whose class has no traced scaling profile. */
+.not-modeled {
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.84rem;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 6px;
+  color: var(--warn-text);
+}
+
+.scaling-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1rem;
+}
+.scaling-chart {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+}
+.scaling-chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+.scaling-chart-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.scaling-chart-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+.scaling-chart-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+.scaling-chart-driver {
+  font-size: 0.74rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 4px;
+  padding: 0.08rem 0.42rem;
+  white-space: nowrap;
+}
+.scaling-chart-breakpoints {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 4px;
+  padding: 0.04rem 0.4rem;
+  white-space: nowrap;
+}
+.bp-warn-icon {
+  flex-shrink: 0;
+}
+.chart-cap-line {
+  stroke: var(--warn-text);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+  opacity: 0.75;
+}
+.chart-cap-dot {
+  fill: var(--warn-text);
+}
+.chart-cap-label {
+  fill: var(--warn-text);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.scaling-chart-svg {
+  user-select: none;
+}
+.scaling-chart-hit {
+  cursor: crosshair;
+}
+.chart-brush {
+  fill: var(--accent);
+  fill-opacity: 0.16;
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-opacity: 0.65;
+  pointer-events: none;
+}
+.scaling-chart-actions .reset-zoom-btn,
+.scaling-chart-actions .chart-mode-btn {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.chart-heatmap-frame {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  pointer-events: none;
+}
+.chart-contour-line {
+  fill: none;
+  stroke: rgba(245, 233, 212, 0.72);
+  stroke-width: 1.1;
+  pointer-events: none;
+}
+.chart-contour-label {
+  fill: #f5e9d4;
+  stroke: #182d3e;
+  stroke-width: 3;
+  paint-order: stroke;
+  font-size: 9.5px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.chart-crosshair-light {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+  pointer-events: none;
+}
+.chart-dot-heatmap {
+  fill: #f57b21;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+.chart-axis-title {
+  fill: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+.chart-slice-label {
+  font-size: 9.5px;
+  font-weight: 600;
+}
+.scaling-chart-actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+.scaling-chart-actions button {
+  padding: 0.18rem 0.5rem;
+  font-size: 0.74rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+.scaling-chart-actions button:hover {
+  background: var(--panel-2);
+  color: var(--text);
+}
+.scaling-chart-desc,
+.scaling-chart-readout {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  min-height: 2.3em;
+}
+.scaling-chart-desc {
+  color: var(--muted);
+}
+.scaling-chart-readout {
+  color: var(--text);
+}
+
+/* Full-screen view of a single chart (the "Full size" toggle). */
+.scaling-chart.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--panel);
+  border-radius: 0;
+  padding: 2.5rem 3rem;
+  justify-content: center;
+  gap: 0.9rem;
+  overflow: auto;
+}
+.scaling-chart.expanded > .scaling-chart-head,
+.scaling-chart.expanded > div {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+.scaling-chart.expanded .scaling-chart-title {
+  font-size: 1.15rem;
+}
+.scaling-chart.expanded .rates-chart-svg {
+  max-width: 1320px;
+  margin: 0 auto;
+}
